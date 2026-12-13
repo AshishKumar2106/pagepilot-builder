@@ -1,0 +1,6 @@
+const enc=new TextEncoder();
+export function crc32(a){let x=0xffffffff;for(const k of a){x^=k;for(let i=0;i<8;i++)x=(x>>>1)^((x&1)?0xedb88320:0);}return(x^0xffffffff)>>>0;}
+export function zip(files){const chunks=[],central=[];let offset=0,size=0,n=0;
+ for(const [name,input] of Object.entries(files)){if(!/^[a-z0-9._-]+$/i.test(name))throw Error("Invalid archive filename");const a=enc.encode(name),b=enc.encode(input),crc=crc32(b);const l=new Uint8Array(30+a.length),d=new DataView(l.buffer),c=new Uint8Array(46+a.length),v=new DataView(c.buffer);const put=(o,s,x)=>o.setUint16(s,x,true),set=(o,s,x)=>o.setUint32(s,x,true);set(d,0,0x04034b50);put(d,4,20);put(d,12,33);set(d,14,crc);set(d,18,b.length);set(d,22,b.length);put(d,26,a.length);l.set(a,30);set(v,0,0x02014b50);put(v,4,20);put(v,6,20);put(v,14,33);set(v,16,crc);set(v,20,b.length);set(v,24,b.length);put(v,28,a.length);set(v,42,offset);c.set(a,46);chunks.push(l,b);central.push(c);size+=c.length;offset+=l.length+b.length;n++;}
+ const end=new Uint8Array(22),e=new DataView(end.buffer);e.setUint32(0,0x06054b50,true);e.setUint16(8,n,true);e.setUint16(10,n,true);e.setUint32(12,size,true);e.setUint32(16,offset,true);const all=new Uint8Array(offset+size+22);let i=0;for(const x of [...chunks,...central,end]){all.set(x,i);i+=x.length;}return all;
+}

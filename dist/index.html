@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Generate a responsive starter website, edit it visually and download the real source."><title>PagePilot | Visual website builder</title><link rel="stylesheet" href="builder.css"></head>
+<body><header class="top"><div class="brand"><span aria-hidden="true">✦</span><strong>PagePilot</strong><small>WEBSITE STUDIO</small></div><button id="download" class="primary export" type="button">Download Website <span aria-hidden="true">↓</span></button></header>
+<main class="workspace">
+<aside class="sidebar" id="controls" aria-label="Design your site">
+<div class="intro"><div class="eyebrow">01 / BUILD</div><h1>Start with a layout.</h1><p>Pick a starter, add your name, and make it yours. Everything stays in this browser.</p></div>
+<div class="templates" role="group" aria-label="Starter layouts">
+<button type="button" class="preset bake" data-template="bakery" aria-pressed="true"><span aria-hidden="true">◉</span> Bakery</button>
+<button type="button" class="preset port" data-template="portfolio" aria-pressed="false"><span aria-hidden="true">◈</span> Portfolio</button>
+<button type="button" class="preset biz" data-template="business" aria-pressed="false"><span aria-hidden="true">▦</span> Local Business</button>
+</div>
+<form id="generateForm" class="generate"><label for="newName">Business or project name</label><div class="row"><input id="newName" placeholder="e.g. Doon Bakes" maxlength="90"><button class="primary" type="submit">Generate Website</button></div><p>Generating replaces this draft. Download it first if you want to keep it.</p></form>
+<div class="edit-title"><div class="eyebrow">02 / CUSTOMIZE</div><h2>Site details</h2></div>
+<div class="fields">
+<label>Site name <input data-field="name" maxlength="90"></label>
+<label>Hero headline <input data-field="tagline" maxlength="120"></label>
+<label>Hero description <textarea data-field="intro" rows="2" maxlength="280"></textarea></label>
+<label>About text <textarea data-field="about" rows="2" maxlength="360"></textarea></label>
+<div class="row half"><label class="color">Accent <input type="color" data-field="accent"></label><label>WhatsApp number <input data-field="phone" type="tel" maxlength="32" placeholder="+91 98765 43210"></label></div>
+<p class="help" id="phoneHelp">Optional. Include country code; don't start with a local zero.</p>
+<label class="file">Hero photo (optional) <input id="photo" type="file" accept="image/png,image/jpeg,image/webp"></label><button type="button" class="link-button" id="removePhoto" hidden>Use starter illustration</button>
+</div>
+<details class="disclosure"><summary>Offers and sample items</summary><div class="fields"><label>Section title <input data-field="offerHeading" maxlength="90"></label><div id="items"></div></div></details>
+<details class="disclosure" open><summary>Arrange or hide sections</summary><p class="help">The hero always stays at the top.</p><div id="sections"></div></details>
+</aside>
+<section class="stage" aria-label="Website preview">
+<div class="stagebar"><div><div class="eyebrow">LIVE PREVIEW</div><p id="draftName"></p></div><div class="devices" role="group" aria-label="Preview width"><button id="wide" aria-pressed="true" type="button">Desktop</button><button id="narrow" aria-pressed="false" type="button">Phone</button></div></div>
+<div id="canvas" class="canvas"><iframe id="preview" title="Generated website preview" sandbox=""></iframe></div>
+<p class="footnote">Export a ZIP with HTML, CSS and JavaScript. Unzip and open index.html, or upload the files to your own static host.</p>
+</section>
+</main><div id="status" class="status" role="status" aria-live="polite"></div><script type="module" src="builder.mjs"></script></body></html>
