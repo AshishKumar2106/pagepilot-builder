@@ -33,3 +33,21 @@ test("gallery photos stay slot-specific and cannot inject active image formats",
  assert.deepEqual(normalize(p).galleryPhotos,["data:image/png;base64,QQ==","","data:image/webp;base64,Qg=="]);
  assert.match(render(p),/crop-2 original-crop/);
 });
+test('per-element text styles export safely and do not alter another block',()=>{
+ const p={...createProject(),textStyles:{tagline:{size:83,align:"right",x:48,y:-16},intro:{align:"url(unsafe)"},bogus:{size:88}}};
+ const h=render(p);assert.match(h,/<h1 data-custom-text style="--text-size:83px;text-align:right;--shift-x:48px;--shift-y:-16px"/);
+ assert.doesNotMatch(h,/url\(unsafe\)|data-edit|bogus/);assert.doesNotMatch(h,/<p data-custom-text/);
+ assert.equal(normalize(p).textStyles.intro,undefined);assert.equal(normalize(p).textStyles.bogus,undefined);
+});
+test('hidden text is editable and restorable in the app, absent from export',()=>{
+ const p={...createProject(),tagline:"REMOVABLE HEADLINE",intro:"REMOVABLE INTRO",textStyles:{tagline:{hidden:true},intro:{hidden:true}}};
+ assert.match(render(p,true),/data-edit="tagline"[^>]*data-text-hidden="true">REMOVABLE HEADLINE/);
+ for(const h of [render(p,true,false),files(p)["index.html"]])assert.doesNotMatch(h,/REMOVABLE HEADLINE|REMOVABLE INTRO/);
+ assert.match(render({...p,textStyles:{tagline:{hidden:false}}}),/REMOVABLE HEADLINE/);
+});
+test('extreme sizes and offsets are clamped and resize styles adapt to narrow viewports',()=>{
+ const p={...createProject(),textStyles:{tagline:{size:400,x:8000,y:-900},about:{size:"50; bad",x:"10px"}}};
+ assert.deepEqual(normalize(p).textStyles.tagline,{size:132,x:900,y:-600,align:"",hidden:false});
+ assert.equal(normalize(p).textStyles.about,undefined);
+ assert.match(stylesheet(p),/max-width:680px\)\{\s*\[data-custom-text\],\[data-edit\]\{--move-factor:\.52;--font-factor:\.78/);
+});

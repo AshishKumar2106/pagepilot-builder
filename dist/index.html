@@ -5,7 +5,7 @@
  <aside class="sidebar" aria-label="Website controls">
   <div class="side-header"><div class="eyebrow">WEBSITE WORKSPACE</div><h1>Make it yours.</h1></div>
   <div class="tabs" role="group" aria-label="Editor panel">
-   <button type="button" data-tab="setup" aria-pressed="true">Start</button><button type="button" data-tab="design" aria-pressed="false">Design</button><button type="button" data-tab="sections" aria-pressed="false">Sections</button>
+   <button type="button" data-tab="setup" aria-pressed="true">Start</button><button type="button" data-tab="design" aria-pressed="false">Design</button><button type="button" data-tab="sections" aria-pressed="false">Sections</button><button type="button" data-tab="text" aria-pressed="false">Text</button>
   </div>
   <section data-panel="setup">
    <h2>Choose a starting point</h2><p class="help">Three distinct designs. Start with one, then change anything in the editor.</p>
@@ -32,10 +32,24 @@
    <details class="custom"><summary>Edit offers and work</summary><div class="fields"><label>Section title <input data-field="offerHeading" maxlength="90"></label><div id="items"></div></div></details>
    <details class="custom"><summary>Gallery images</summary><p class="help">Upload up to three separate photos.</p><div id="galleryFields"></div></details>
   </section>
+  <section data-panel="text" hidden>
+   <h2>Text settings</h2><p class="help">Tap text on the canvas, or choose it here. Double-click text to type directly.</p>
+   <label>Text element<select id="textSlot"></select></label>
+   <div id="textControls" class="fields" hidden>
+    <label>Text content<textarea id="textValue" rows="3" maxlength="360"></textarea></label>
+    <div class="text-description"><strong>Font size</strong><button id="fontAuto" type="button">Auto size</button></div>
+    <div class="text-size-line"><input type="range" id="fontRange" aria-label="Font size slider" min="10" max="132"><input type="number" id="fontNumber" aria-label="Font size in pixels" min="10" max="132" step="1" inputmode="numeric"></div>
+    <strong>Alignment</strong><div class="text-align-row" role="group" aria-label="Text alignment"><button type="button" data-align="">Auto</button><button type="button" data-align="left">Left</button><button type="button" data-align="center">Center</button><button type="button" data-align="right">Right</button></div>
+    <strong>Position</strong><p class="help">Drag the Move handle on the canvas, or adjust the offsets below.</p>
+    <div class="text-position"><label>Horizontal (px)<input type="number" min="-900" max="900" id="textX" inputmode="numeric"></label><label>Vertical (px)<input type="number" min="-600" max="600" id="textY" inputmode="numeric"></label></div>
+    <div class="text-shortcuts" role="group" aria-label="Nudge text"><button type="button" data-nudge="-8,0" aria-label="Move text left">←</button><button type="button" data-nudge="8,0" aria-label="Move text right">→</button><button type="button" data-nudge="0,-8" aria-label="Move text up">↑</button><button type="button" data-nudge="0,8" aria-label="Move text down">↓</button></div>
+    <div class="text-actions"><button type="button" id="removeText">Hide text</button><button type="button" id="resetText">Reset style</button></div>
+   </div>
+  </section>
  </aside>
  <section class="stage" aria-label="Website canvas">
   <div class="stagebar"><div><strong id="draftName"></strong><small id="saveState">Saved on this device</small></div><div class="devices" role="group" aria-label="Canvas view"><button id="wide" aria-pressed="true" type="button">Desktop</button><button id="narrow" aria-pressed="false" type="button">Phone</button><button id="view" aria-pressed="false" type="button">Preview</button></div></div>
   <div id="canvas" class="canvas"><iframe id="preview" title="Generated website canvas" sandbox="allow-same-origin"></iframe></div>
-  <p class="footnote" id="hint">Click outlined text in the canvas to edit. Enter saves; Esc cancels.</p>
+  <p class="footnote" id="hint">Tap text for controls. Double-click to type; drag Move to reposition.</p>
  </section>
-</main><div id="status" class="status" role="status" aria-live="polite"></div><script type="module" src="builder.mjs"></script></body></html>
+</main><button type="button" class="primary text-quick" id="jumpText" hidden>Text settings</button><div id="status" class="status" role="status" aria-live="polite"></div><script type="module" src="builder.mjs"></script></body></html>

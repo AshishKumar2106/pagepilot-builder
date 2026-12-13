@@ -24,3 +24,7 @@ node --test
 ```
 
 This is a static builder, not a hosting service or ecommerce system. Email and WhatsApp buttons are real links when configured. It does not include AI prompt generation, a form backend, custom domains, or drag-and-drop placement of individual elements.
+
+### Edit an individual text element
+
+Tap a heading, button label, or paragraph to open **Text**. Change the font size, align left/center/right, or drag its **Move** handle. The horizontal and vertical fields and arrow buttons are precise alternatives to dragging. Offsets are relative to the original position; large offsets can overlap nearby content. Check the phone preview before exporting: it automatically scales custom text size and offsets to fit the narrower canvas. **Hide text** removes it from preview and export; the editor keeps a faded placeholder so you can restore it. Double-click to type directly, or use the Text content field.

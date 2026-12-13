@@ -45,4 +45,17 @@ footer{padding-block:30px;border-top:1px solid color-mix(in srgb,var(--ink) 15%,
  .about{grid-template-columns:1fr;gap:6px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
  .panel{padding-block:40px}
 }
+
+/* Typography settings are shared by the canvas and the standalone site. */
+body{overflow-x:clip}
+[data-custom-text],[data-edit]{--move-factor:1;--font-factor:1}
+[data-custom-text]{transform:translate(calc(var(--shift-x,0px)*var(--move-factor)),calc(var(--shift-y,0px)*var(--move-factor)))}
+body [data-custom-text][style*="--text-size"]{font-size:calc(var(--text-size)*var(--font-factor));text-wrap:pretty}
+[data-edit][data-text-hidden]{opacity:.48;text-decoration:line-through;text-decoration-style:dashed}
+[data-edit][data-selected]{outline:2px solid #7058f9;outline-offset:4px}
+[data-edit]:empty::before{content:"Empty text";color:#67598c;font:italic .88rem/1.3 system-ui,sans-serif}
+@media(max-width:680px){
+ [data-custom-text],[data-edit]{--move-factor:.52;--font-factor:.78}
+ body [data-custom-text][style*="--text-size"]{font-size:max(10px,calc(var(--text-size)*var(--font-factor)))}
+}
 `;
