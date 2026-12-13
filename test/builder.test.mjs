@@ -9,3 +9,27 @@ test('WhatsApp links require an international number and never accept URLs',()=>
 test('upload accepts only bounded raster data and identifier whitelist',()=>{const p=createProject();assert.equal(normalize({...p,picture:'data:image/svg+xml;base64,QQ=='}).picture,'');assert.equal(normalize({...p,picture:'data:image/png;base64,QQ=='}).picture,'data:image/png;base64,QQ==');assert.equal(normalize({key:'constructor'}).key,'bakery');assert.equal(normalize({sections:['bad','offers','offers']}).sections.length,4);});
 test('preview CSS is embedded and download references its real files',()=>{const p=createProject('portfolio','Studio जय');const h=files(p);assert.match(render(p,true),/<style>:/);assert.match(h['index.html'],/href="styles.css"/);assert.match(h['index.html'],/src="script.js"/);assert.match(h['index.html'],/Studio जय/);assert.equal(filename(p),'studio.zip');assert.match(stylesheet({...p,accent:'#ffffff'}),/--button:#000000/);});
 test('ZIP known checksum, directory count and traversal rejection',()=>{assert.equal(crc32(new TextEncoder().encode('123456789')),0xcbf43926);const x=zip(files(createProject()));const d=new DataView(x.buffer);assert.equal(d.getUint32(0,true),0x04034b50);assert.equal(d.getUint32(x.length-22,true),0x06054b50);assert.equal(d.getUint16(x.length-12,true),4);assert.throws(()=>zip({'../oops':'x'}));});
+test('starter layouts and palettes survive normalization and reach exports',()=>{
+ const p=normalize({...createProject("portfolio"),layout:"editorial",font:"mono",theme:"ink",accent:"#e9d59e"});
+ const h=render(p);assert.match(h,/data-layout="editorial" data-theme="ink"/);
+ assert.match(stylesheet(p),/--bg:#161719;--ink:#faf6ee;--accent:#e9d59e/);
+ assert.match(stylesheet(p),/ui-monospace/);assert.match(h,/data:image\/webp;base64,/);
+ assert.equal(normalize({...p,layout:'bad"',theme:"constructor"}).layout,"centered");
+});
+test('optional blocks reorder, hide, escape content, and preserve FAQ disclosure',()=>{
+ const p={...createProject(),sections:["faq","offers","process","contact"],blocks:{faq:{heading:"<great>",items:[["Custom?","Yes"]]},process:{}},hidden:["offers"]};
+ const h=files(p)["index.html"];assert.match(h,/&lt;great&gt;/);assert.match(h,/<details><summary>Custom\?<\/summary>/);assert.doesNotMatch(h,/id="offers"/);
+ assert.ok(h.indexOf('id="faq"')<h.indexOf('id="process"'));assert.doesNotMatch(render({...p,blocks:{}}),/id="faq"/);
+});
+test('only editable previews get editor attributes, and contact data is validated',()=>{
+ const p={...createProject(),email:"orders@example.test"};
+ assert.match(render(p,true),/data-edit="tagline"/);assert.doesNotMatch(render(p,true,false),/data-edit="tagline"/);
+ assert.doesNotMatch(render(p),/data-edit="tagline"/);
+ assert.match(render(p),/mailto:orders%40example.test/);
+ assert.doesNotMatch(render({...p,email:"javascript:alert(1)"}),/mailto:/);
+});
+test("gallery photos stay slot-specific and cannot inject active image formats",()=>{
+ const p={...createProject(),galleryPhotos:["data:image/png;base64,QQ==","data:image/svg+xml;base64,QQ==","data:image/webp;base64,Qg=="]};
+ assert.deepEqual(normalize(p).galleryPhotos,["data:image/png;base64,QQ==","","data:image/webp;base64,Qg=="]);
+ assert.match(render(p),/crop-2 original-crop/);
+});

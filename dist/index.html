@@ -1,31 +1,41 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Generate a responsive starter website, edit it visually and download the real source."><title>PagePilot | Visual website builder</title><link rel="stylesheet" href="builder.css"></head>
-<body><header class="top"><div class="brand"><span aria-hidden="true">✦</span><strong>PagePilot</strong><small>WEBSITE STUDIO</small></div><button id="download" class="primary export" type="button">Download Website <span aria-hidden="true">↓</span></button></header>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Build an editable, responsive website and export the source."><title>PagePilot Studio — Visual website builder</title><link rel="stylesheet" href="builder.css"></head>
+<body>
+<header class="top"><a class="brand" href="./"><span aria-hidden="true">✦</span> PagePilot <small>STUDIO</small></a><div class="top-actions"><button id="undo" type="button">Undo</button><button id="redo" type="button">Redo</button><button id="download" class="primary" type="button">Export ZIP</button></div></header>
 <main class="workspace">
-<aside class="sidebar" id="controls" aria-label="Design your site">
-<div class="intro"><div class="eyebrow">01 / BUILD</div><h1>Start with a layout.</h1><p>Pick a starter, add your name, and make it yours. Everything stays in this browser.</p></div>
-<div class="templates" role="group" aria-label="Starter layouts">
-<button type="button" class="preset bake" data-template="bakery" aria-pressed="true"><span aria-hidden="true">◉</span> Bakery</button>
-<button type="button" class="preset port" data-template="portfolio" aria-pressed="false"><span aria-hidden="true">◈</span> Portfolio</button>
-<button type="button" class="preset biz" data-template="business" aria-pressed="false"><span aria-hidden="true">▦</span> Local Business</button>
-</div>
-<form id="generateForm" class="generate"><label for="newName">Business or project name</label><div class="row"><input id="newName" placeholder="e.g. Doon Bakes" maxlength="90"><button class="primary" type="submit">Generate Website</button></div><p>Generating replaces this draft. Download it first if you want to keep it.</p></form>
-<div class="edit-title"><div class="eyebrow">02 / CUSTOMIZE</div><h2>Site details</h2></div>
-<div class="fields">
-<label>Site name <input data-field="name" maxlength="90"></label>
-<label>Hero headline <input data-field="tagline" maxlength="120"></label>
-<label>Hero description <textarea data-field="intro" rows="2" maxlength="280"></textarea></label>
-<label>About text <textarea data-field="about" rows="2" maxlength="360"></textarea></label>
-<div class="row half"><label class="color">Accent <input type="color" data-field="accent"></label><label>WhatsApp number <input data-field="phone" type="tel" maxlength="32" placeholder="+91 98765 43210"></label></div>
-<p class="help" id="phoneHelp">Optional. Include country code; don't start with a local zero.</p>
-<label class="file">Hero photo (optional) <input id="photo" type="file" accept="image/png,image/jpeg,image/webp"></label><button type="button" class="link-button" id="removePhoto" hidden>Use starter illustration</button>
-</div>
-<details class="disclosure"><summary>Offers and sample items</summary><div class="fields"><label>Section title <input data-field="offerHeading" maxlength="90"></label><div id="items"></div></div></details>
-<details class="disclosure" open><summary>Arrange or hide sections</summary><p class="help">The hero always stays at the top.</p><div id="sections"></div></details>
-</aside>
-<section class="stage" aria-label="Website preview">
-<div class="stagebar"><div><div class="eyebrow">LIVE PREVIEW</div><p id="draftName"></p></div><div class="devices" role="group" aria-label="Preview width"><button id="wide" aria-pressed="true" type="button">Desktop</button><button id="narrow" aria-pressed="false" type="button">Phone</button></div></div>
-<div id="canvas" class="canvas"><iframe id="preview" title="Generated website preview" sandbox=""></iframe></div>
-<p class="footnote">Export a ZIP with HTML, CSS and JavaScript. Unzip and open index.html, or upload the files to your own static host.</p>
-</section>
+ <aside class="sidebar" aria-label="Website controls">
+  <div class="side-header"><div class="eyebrow">WEBSITE WORKSPACE</div><h1>Make it yours.</h1></div>
+  <div class="tabs" role="group" aria-label="Editor panel">
+   <button type="button" data-tab="setup" aria-pressed="true">Start</button><button type="button" data-tab="design" aria-pressed="false">Design</button><button type="button" data-tab="sections" aria-pressed="false">Sections</button>
+  </div>
+  <section data-panel="setup">
+   <h2>Choose a starting point</h2><p class="help">Three distinct designs. Start with one, then change anything in the editor.</p>
+   <div class="templates" role="group" aria-label="Starter layouts">
+    <button type="button" class="preset bake" data-template="bakery" aria-pressed="true"><span class="swatch"></span><span>Bakery<small>Warm editorial</small></span></button>
+    <button type="button" class="preset port" data-template="portfolio" aria-pressed="false"><span class="swatch"></span><span>Portfolio<small>Bold and centred</small></span></button>
+    <button type="button" class="preset biz" data-template="business" aria-pressed="false"><span class="swatch"></span><span>Local business<small>Clean and practical</small></span></button>
+   </div>
+   <form id="generateForm"><label>Business or project name <input id="newName" maxlength="90" placeholder="e.g. Doon Bakes"></label><button class="primary" id="generate" type="submit">Generate website</button><p class="help">Starts a new draft. Undo brings back your previous draft.</p></form>
+  </section>
+  <section data-panel="design" hidden>
+   <h2>Look and feel</h2>
+   <div class="fields"><label>Color palette<select id="theme"><option value="original">Starter colors</option><option value="ink">Ink &amp; gold</option><option value="paper">Warm paper</option><option value="mist">Cool mist</option><option value="orchid">Orchid</option></select></label>
+    <label>Heading type<select data-field="font"><option value="original">Starter font</option><option value="serif">Editorial serif</option><option value="sans">Clean sans</option><option value="mono">Studio mono</option></select></label>
+    <label>Hero layout<select data-field="layout"><option value="split">Split image</option><option value="editorial">Tall editorial</option><option value="centered">Centred showpiece</option></select></label>
+    <label class="color">Button accent <input type="color" data-field="accent"></label>
+    <label>Hero image <input id="photo" type="file" accept="image/png,image/jpeg,image/webp"></label><button type="button" id="removePhoto" hidden>Restore starter art</button>
+   </div><h2>Content &amp; contact</h2>
+   <div class="fields"><label>Site name <input data-field="name" maxlength="90"></label><label>Headline <input data-field="tagline" maxlength="120"></label><label>Intro <textarea data-field="intro" maxlength="280" rows="2"></textarea></label><label>About text <textarea data-field="about" maxlength="360" rows="3"></textarea></label><label>Contact email <input data-field="email" type="email" maxlength="140"></label><label>WhatsApp number <input data-field="phone" type="tel" maxlength="32" placeholder="+91 98765 43210"></label><p class="help" id="contactHelp"></p></div>
+  </section>
+  <section data-panel="sections" hidden>
+   <h2>Page sections</h2><p class="help">Drag to reorder, or use the move buttons. Uncheck to hide a section.</p><div id="sections"></div>
+   <h2>Add a section</h2><div class="block-library" id="blocks"></div>
+   <details class="custom"><summary>Edit offers and work</summary><div class="fields"><label>Section title <input data-field="offerHeading" maxlength="90"></label><div id="items"></div></div></details>
+   <details class="custom"><summary>Gallery images</summary><p class="help">Upload up to three separate photos.</p><div id="galleryFields"></div></details>
+  </section>
+ </aside>
+ <section class="stage" aria-label="Website canvas">
+  <div class="stagebar"><div><strong id="draftName"></strong><small id="saveState">Saved on this device</small></div><div class="devices" role="group" aria-label="Canvas view"><button id="wide" aria-pressed="true" type="button">Desktop</button><button id="narrow" aria-pressed="false" type="button">Phone</button><button id="view" aria-pressed="false" type="button">Preview</button></div></div>
+  <div id="canvas" class="canvas"><iframe id="preview" title="Generated website canvas" sandbox="allow-same-origin"></iframe></div>
+  <p class="footnote" id="hint">Click outlined text in the canvas to edit. Enter saves; Esc cancels.</p>
+ </section>
 </main><div id="status" class="status" role="status" aria-live="polite"></div><script type="module" src="builder.mjs"></script></body></html>
