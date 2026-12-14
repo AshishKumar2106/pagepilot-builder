@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createProject,render,normalize,files,whatsapp,filename,stylesheet} from '../dist/core.mjs';
+import {createProject,render,normalize,files,whatsapp,filename,stylesheet,parseBackground} from '../dist/core.mjs';
 import {zip,crc32} from '../dist/zip.mjs';
 test('three starter layouts are distinct and produce a real document',()=>{const keys=['bakery','portfolio','business'];const result=keys.map(k=>render(createProject(k)));assert.equal(new Set(result).size,3);for(const [i,html] of result.entries()){assert.match(html,/<!doctype html>/);assert.ok(html.includes('class="'+keys[i]+'"'));assert.match(html,/name="viewport"/);}});
 test('custom text and metadata are escaped in both output modes',()=>{const s={...createProject(),name:'" onload="alert(1)"',intro:'<script>danger()</script>'};for(const p of [true,false]){const h=render(s,p);assert.ok(!h.includes('<script>danger'));assert.ok(h.includes('&lt;script&gt;'));assert.ok(h.includes('&quot; onload=&quot;alert(1)&quot;'));}});
@@ -50,4 +50,14 @@ test('extreme sizes and offsets are clamped and resize styles adapt to narrow vi
  assert.deepEqual(normalize(p).textStyles.tagline,{size:132,x:900,y:-600,align:"",hidden:false});
  assert.equal(normalize(p).textStyles.about,undefined);
  assert.match(stylesheet(p),/max-width:680px\)\{\s*\[data-custom-text\],\[data-edit\]\{--move-factor:\.52;--font-factor:\.78/);
+});
+test('custom page background is validated, independent of theme, and shared by preview and ZIP',()=>{
+ assert.equal(parseBackground('   #0Ab '),'#00aabb');
+ assert.equal(parseBackground('000008; color:red'),'');
+ const p={...createProject("bakery"),background:"#000008"};
+ assert.match(render(p,true),/--bg:#000008;--ink:#ffffff;--accent:#9b401f/);
+ assert.match(files(p)["styles.css"],/--bg:#000008;--ink:#ffffff/);
+ assert.match(stylesheet({...p,theme:"orchid"}),/--bg:#000008/);
+ assert.match(stylesheet({...p,background:""}),/--bg:#fff5e6;--ink:#392118/);
+ assert.match(stylesheet({...p,background:"invalid"}),/--bg:#fff5e6/);
 });

@@ -1,5 +1,5 @@
 import {textStyle,textStyleCSS,textSlots,validTextSlot} from "./text-style.mjs";
-import {createProject,normalize,render,files,filename,templates,blockNames,blockLibrary,themes,whatsapp,mail} from "./core.mjs";
+import {createProject,normalize,render,files,filename,templates,blockNames,blockLibrary,themes,whatsapp,mail,pageColors,parseBackground} from "./core.mjs";
 import {zip} from "./zip.mjs";
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)], storeKey="pagepilot-project-v1";
 let state=createProject(), chosen, timer, noticeTimer, saveFailed=false, beforeInput=null, scrollY=0, reviewing=false, dragKey="";
@@ -14,6 +14,10 @@ function draw(reset=false){
  const frame=$("#preview");
  scrollY=reset?0:frame.contentWindow?.scrollY||0;
  frame.srcdoc=render(state,true,!reviewing);
+ const bg=pageColors(state).bg;
+ $("#backgroundColor").value=bg;
+ $("#backgroundHex").value=bg.toUpperCase();
+ $("#resetBackground").disabled=!state.background;
  $("#draftName").textContent=state.name.trim()||templates[state.key].name;
  $("#removePhoto").hidden=!state.picture;
  $("#contactHelp").textContent=state.email&&!mail(state.email)?"Enter a valid email address.":state.phone.trim()&&!whatsapp(state.phone)?"Enter an international WhatsApp number.":"Optional. Add an email or an international WhatsApp number.";
@@ -53,6 +57,15 @@ function rebuildGallery(){const root=$("#galleryFields");root.replaceChildren();
 function setup(){all("[data-field]").forEach(i=>i.value=get(i.dataset.field)||"");$("#theme").value=state.theme;all("[data-template]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.template===chosen)));$("#newName").placeholder="e.g. "+templates[chosen].name;rebuildItems();rebuildSections();rebuildGallery();historyControls();}
 all("[data-field]").forEach(i=>i.oninput=()=>update(i));
 all("[data-template]").forEach(b=>b.onclick=()=>{chosen=b.dataset.template;all("[data-template]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("#newName").placeholder="e.g. "+templates[chosen].name;});
+function setBackground(color){if(color===state.background)return;change(()=>state.background=color,{rebuild:false});}
+$("#backgroundColor").onchange=e=>setBackground(parseBackground(e.target.value));
+$("#backgroundHex").onchange=e=>{
+ const hex=parseBackground(e.target.value);
+ if(hex){setBackground(hex);e.target.value=hex.toUpperCase();}
+ else{e.target.value=pageColors(state).bg.toUpperCase();notify("Enter a hex color like #253452.");}
+};
+$("#backgroundHex").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur();}};
+$("#resetBackground").onclick=()=>setBackground("");
 $("#theme").onchange=e=>change(()=>{const k=e.target.value;state.theme=k;state.accent=(themes[k]||templates[state.key]).accent;});
 $("#generateForm").onsubmit=e=>{e.preventDefault();selectedText="";change(()=>state=createProject(chosen,$("#newName").value),{reset:true});tab("design");notify("Website generated. Click a headline to edit it.");};
 $("#photo").onchange=e=>{const f=e.target.files?.[0];e.target.value="";addImage(f,"picture");};
